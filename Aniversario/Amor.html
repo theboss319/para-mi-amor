@@ -1,0 +1,883 @@
+<!DOCTYPE html><html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aniversario · 1 año y 11 meses</title>
+  <style>
+    :root {
+      /* Cambia esta ruta por tu imagen de fondo */
+      --bg-image: url('noche3.jpg');
+      --overlay-1: rgba(10, 8, 20, 0.50);
+      --overlay-2: rgba(74, 18, 52, 0.28);
+      --text: rgba(255, 247, 252, 0.96);
+      --muted: rgba(255, 233, 244, 0.78);
+      --glass: rgba(255, 255, 255, 0.10);
+      --glass-border: rgba(255, 255, 255, 0.18);
+      --accent: #ffd6ea;
+      --accent-2: #ffd0f3;
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    }* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.08), transparent 32%),
+    linear-gradient(160deg, #160b1a 0%, #240d27 45%, #0b1020 100%);
+}
+
+.scene {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  isolation: isolate;
+  overflow: hidden;
+  background-image: var(--bg-image);
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+.scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.42)),
+    radial-gradient(circle at 20% 20%, var(--overlay-2), transparent 38%),
+    radial-gradient(circle at 80% 30%, rgba(255, 182, 210, 0.18), transparent 34%),
+    linear-gradient(135deg, var(--overlay-1), rgba(10, 8, 20, 0.22));
+  z-index: 0;
+}
+
+.scene::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(circle, rgba(255,255,255,0.08), transparent 55%);
+  filter: blur(24px);
+  animation: pulseGlow 8s ease-in-out infinite alternate;
+  z-index: 0;
+  pointer-events: none;
+}
+
+@keyframes pulseGlow {
+  from { transform: scale(1); opacity: 0.5; }
+  to { transform: scale(1.08); opacity: 0.82; }
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.45);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.top-badge {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow);
+  text-align: center;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 12px;
+  color: rgba(255,255,255,0.90);
+}
+
+.center-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(900px, calc(100vw - 32px));
+  height: min(74vh, 760px);
+  z-index: 3;
+  padding: 26px;
+  border-radius: 34px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.06));
+  border: 1px solid rgba(255,255,255,0.16);
+  backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.header {
+  display: grid;
+  gap: 10px;
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 52px);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  text-shadow: 0 8px 30px rgba(0,0,0,0.25);
+}
+
+.subtitle {
+  margin: 0 auto;
+  max-width: 58ch;
+  font-size: clamp(14px, 1.9vw, 17px);
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.message-window {
+  position: relative;
+  height: calc(100% - 120px);
+  border-radius: 26px;
+  overflow: hidden;
+  background: rgba(5, 6, 12, 0.18);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.message-track{
+
+    position:absolute;
+
+    inset:0;
+
+    padding:26px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:18px;
+
+}
+
+.line {
+  align-self: center;
+  width: min(760px, 100%);
+  padding: 16px 18px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.13);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+  backdrop-filter: blur(10px);
+  color: rgba(255, 248, 252, 0.98);
+  font-size: clamp(16px, 2.15vw, 21px);
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+  text-align: center;
+  text-wrap: balance;
+  opacity: 0;
+  transform: translateY(26px) scale(0.985);
+  filter: blur(4px);
+  animation: floatUp 6.5s ease-in-out forwards;
+}
+
+.line strong {
+  color: #fff;
+  text-shadow: 0 0 18px rgba(255, 216, 235, 0.28);
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) scale(0.98);
+    filter: blur(6px);
+  }
+  8% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  72% {
+    opacity: 1;
+    transform: translateY(-12px) scale(1);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-54px) scale(0.985);
+    filter: blur(2px);
+  }
+}
+
+.orb, .symbol {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 0 10px rgba(255,255,255,0.12));
+}
+
+.symbol {
+  font-size: var(--size, 18px);
+  opacity: 0.9;
+  animation: drift var(--duration, 12s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  left: var(--left, 50%);
+  top: var(--top, 50%);
+  transform: translate3d(0, 0, 0);
+}
+
+.symbol.heart { color: #ffb7d7; }
+.symbol.note { color: #ffe9a9; }
+.symbol.star { color: #fff3b8; }
+.symbol.planet { color: #d0e6ff; }
+
+@keyframes drift {
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg) scale(0.9); opacity: 0; }
+  10%  { opacity: 0.9; }
+  50%  { transform: translate3d(var(--dx, 30px), calc(var(--dy, -120px) * 0.5), 0) rotate(180deg) scale(1.06); }
+  100% { transform: translate3d(calc(var(--dx, 30px) * 1.2), var(--dy, -120px), 0) rotate(360deg) scale(0.95); opacity: 0; }
+}
+
+.corner-label {
+  position: absolute;
+  right: 18px;
+  bottom: 16px;
+  z-index: 4;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.09);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.82);
+  font-size: 12px;
+  backdrop-filter: blur(10px);
+}
+
+.progress-wrap {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 16px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.progress {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.10);
+}
+
+.progress > span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ffb7d7, #ffd8f4, #fff0b6);
+  box-shadow: 0 0 18px rgba(255, 205, 233, 0.45);
+  transition: width 0.35s ease;
+}
+
+.progress-text {
+  min-width: 80px;
+  text-align: right;
+  font-size: 12px;
+  color: rgba(255,255,255,0.72);
+  letter-spacing: 0.06em;
+}
+
+.soft-halo {
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.18), rgba(255,255,255,0.03) 58%, transparent 72%);
+  filter: blur(10px);
+  opacity: 0.7;
+  z-index: 1;
+  animation: haloFloat 11s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.halo-1 { left: -90px; top: 10%; }
+.halo-2 { right: -120px; top: 52%; animation-delay: -3s; }
+.halo-3 { left: 30%; bottom: -160px; animation-delay: -6s; }
+
+@keyframes haloFloat {
+  from { transform: translateY(0) scale(0.95); }
+  to   { transform: translateY(-40px) scale(1.05); }
+}
+
+.static-note {
+  position: absolute;
+  left: 50%;
+  top: 18px;
+  transform: translateX(-50%);
+  z-index: 4;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.8);
+  font-size: 12px;
+  backdrop-filter: blur(12px);
+}
+
+@media (max-width: 640px) {
+  .center-card {
+    height: min(80vh, 760px);
+    padding: 18px;
+    border-radius: 26px;
+  }
+  .message-window {
+    height: calc(100% - 110px);
+  }
+  .message-track {
+    padding: 18px 14px 22px;
+  }
+  .line {
+    padding: 14px 15px;
+    border-radius: 18px;
+  }
+  .corner-label {
+    display: none;
+  }
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+
+
+/*==============================
+      PANTALLA DE BIENVENIDA
+===============================*/
+
+#welcomeScreen{
+    position:fixed;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:rgba(0,0,0,.72);
+    backdrop-filter:blur(12px);
+    z-index:99999;
+    transition:1.2s;
+}
+
+.welcomeCard{
+    width:420px;
+    max-width:90%;
+    padding:40px;
+    border-radius:30px;
+    background:rgba(255,255,255,.12);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,.25);
+    text-align:center;
+    color:white;
+    box-shadow:0 20px 60px rgba(0,0,0,.45);
+}
+
+.welcomeCard h1{
+    font-size:34px;
+    margin-bottom:20px;
+}
+
+.welcomeCard p{
+    font-size:18px;
+    line-height:1.8;
+    color:#ffeef7;
+}
+
+#startButton{
+    margin-top:30px;
+    padding:16px 42px;
+    border:none;
+    border-radius:100px;
+    font-size:20px;
+    font-weight:bold;
+    cursor:pointer;
+    color:white;
+    background:linear-gradient(45deg,#ff4fa2,#ff84c9);
+    transition:.4s;
+    box-shadow:0 10px 30px rgba(255,80,150,.5);
+}
+
+#startButton:hover{
+    transform:scale(1.08);
+}
+
+.fadeOut{
+
+    opacity:0;
+    visibility:hidden;
+}
+
+
+
+
+
+/*=============================
+      DECORACIONES LATERALES
+==============================*/
+
+.decor{
+
+    position:absolute;
+
+    z-index:2;
+
+    user-select:none;
+
+    pointer-events:none;
+
+    animation:flotar 5s ease-in-out infinite;
+
+    filter:
+        drop-shadow(0 10px 25px rgba(0,0,0,.35))
+        drop-shadow(0 0 20px rgba(255,255,255,.25));
+
+}
+
+/* OSITO IZQUIERDA ARRIBA */
+
+.decor-left-top{
+
+    width:240px;
+
+    left:25px;
+
+    top:90px;
+
+}
+
+/* OSITO IZQUIERDA ABAJO */
+
+.decor-left-bottom{
+
+    width:250px;
+
+    left:20px;
+
+    bottom:40px;
+
+    animation-delay:1.2s;
+
+}
+
+/* MUÑEQUITO DERECHA ARRIBA */
+
+.decor-right-top{
+
+    width:230px;
+
+    right:25px;
+
+    top:90px;
+
+    animation-delay:.8s;
+
+}
+
+/* MUÑEQUITO DERECHA ABAJO */
+
+.decor-right-bottom{
+
+    width:240px;
+
+    right:20px;
+
+    bottom:40px;
+
+    animation-delay:1.8s;
+
+}
+
+/* Movimiento flotante */
+
+@keyframes flotar{
+
+    0%{
+
+        transform:translateY(0px) rotate(0deg);
+
+    }
+
+    50%{
+
+        transform:translateY(-15px) rotate(2deg);
+
+    }
+
+    100%{
+
+        transform:translateY(0px) rotate(0deg);
+
+    }
+
+}
+
+
+
+.progress{
+
+    flex:1;
+
+    height:10px;
+
+    border-radius:999px;
+
+    background:rgba(255,255,255,.15);
+
+    cursor:pointer;
+
+    overflow:hidden;
+
+    position:relative;
+
+}
+
+.progress span{
+
+    display:block;
+
+    height:100%;
+
+    width:0%;
+
+    border-radius:999px;
+
+    background:linear-gradient(90deg,#ff82c3,#ffd7ef,#fff4b0);
+
+    transition:width .25s;
+
+}
+
+
+  </style>
+</head>
+
+<audio id="bgMusic">
+    <source src="eterno.mp3" type="audio/mpeg">
+</audio>
+
+<body>
+  <main class="scene" id="scene">
+
+    <!-- DECORACIONES LATERALES -->
+
+<img src="imagenes/gatito1.png" class="decor decor-left-top">
+
+<img src="imagenes/gatito2.gif" class="decor decor-left-bottom">
+
+<img src="imagenes/gatito3.png" class="decor decor-right-top">
+
+<img src="imagenes/gatito4.png" class="decor decor-right-bottom">
+
+
+    <!-- Pantalla de bienvenida -->
+
+<div id="welcomeScreen">
+
+    <div class="welcomeCard">
+
+        <h1>💖 Para el amor de mi vida 💖</h1>
+
+        <p>
+
+          CON TODO MI CORAZÓN PARA MI BEBECHITA HEMOCHAAAAA 😍♥️
+
+        </p>
+
+        <button id="startButton">
+
+            💝 Abrir regalo
+
+        </button>
+
+    </div>
+
+</div>
+    <div class="vignette"></div>
+    <div class="soft-halo halo-1"></div>
+    <div class="soft-halo halo-2"></div>
+    <div class="soft-halo halo-3"></div><div class="top-badge">1 año y 11 meses · Para el amor de mi vida</div>
+
+<section class="center-card" aria-label="Mensaje de aniversario">
+  <div class="header">
+    <h1 class="title">Felices 23 meses mi amor 🥰</h1>
+    <p class="subtitle">Espero y te guste mi niña, lo hice con todo mi amor y dedicación para ti 🥰💕</p>
+  </div>
+
+  <div class="message-window">
+    <div class="message-track" id="track" aria-live="polite"></div>
+  </div>
+
+ <div class="progress-wrap">
+    <div class="progress" id="progress">
+        <span id="progressBar"></span>
+    </div>
+    <div class="progress-text" id="progressText">0%</div>
+</div>
+
+  <div class="corner-label">A que me das un besito, ¿shiiii? 🥺❤️‍🔥 </div>
+</section>
+
+  </main>  <script>
+    const message = `
+    Amor mío, hoy que cumplimos 1 año y 11 meses 🥰♥️,
+no quería dejar pasar este día como si fuera cualquiera, porque para mí no lo es. 💖
+Hoy quiero detenerme un momento y recordarte lo inmensamente especial que eres en mi vida 😍💕,
+lo mucho que te amo 💞 y todo lo que significas para mí. 🥰♥️
+A veces siento que no existen suficientes palabras para explicar todo lo que vive mi corazón cuando pienso en ti 💓,
+porque amarte se ha vuelto una de las cosas más bonitas, sinceras y profundas que me han pasado. 💝🤍
+
+  Contigo he vivido momentos que guardaré para siempre en mi alma. 🥺💖
+  He aprendido a valorar cada risa 😻, cada abrazo 🤍, cada plática 🥰,
+  cada mirada bonita 😍💕 y cada detalle pequeño que contigo se vuelve enorme. 💘
+  He sido feliz a tu lado en formas que antes ni imaginaba 🥺♥️,
+  porque tú llegaste a darle un color distinto a mis días. 💖🌸
+  Cada recuerdo contigo tiene un valor inmenso para mí 💞, porque no solo son momentos:
+  son pedacitos de nuestra historia 🥰, de lo que hemos construido con amor ♥️, paciencia 🤍 y sinceridad. 💗
+
+  También hemos enfrentado cosas difíciles 🥺, y aunque no siempre ha sido sencillo,
+  gracias a eso he podido entender aún más lo fuerte que es nuestro amor. 💪💘
+  Hemos pasado por momentos donde tal vez todo parecía complicado,
+  donde hubo dudas, tristezas, nervios o heridas, pero aun así seguimos aquí. 🥹♥️
+  Y eso para mí dice muchísimo de nosotros 💖: dice que lo nuestro no es algo pasajero ni superficial,
+  sino algo real 🤍, algo que ha sabido resistir y crecer incluso en medio de lo difícil. 💞
+  Cada obstáculo que hemos enfrentado no nos ha separado; al contrario,
+  nos ha enseñado a valorarnos más 💗, a entendernos mejor 🥰 y a luchar por lo nuestro con más fuerza. ♥️
+  Y eso me hace amarte todavía más 😘, porque contigo aprendí que amar también es quedarse,
+  cuidar 🤍, comprender 💕 y seguir construyendo incluso cuando el camino no es perfecto. 🥺💘
+
+  No puedo olvidar tampoco todos esos momentos de diversión que hemos compartido 🤭💕,
+  porque han sido de los más bonitos de mi vida. 😍
+  Nuestras risas 😻, nuestras bromas 🤭, esos ratitos tontos pero felices 💖,
+  nuestras conversaciones que a veces pueden empezar con cualquier cosa y terminar en algo que
+  nos hace sentir más unidos. 💞 Todo eso lo atesoro con el corazón. ♥️
+  Me encanta la manera en que contigo todo se siente más bonito 🥰.
+  Me encanta poder ser yo mismo contigo 🤍, poder hablarte con libertad, poder reírme contigo 😘
+  y sentir que a tu lado siempre hay un lugar seguro 🫶, un lugar donde mi corazón descansa. 💓
+  Tus abrazos tienen una forma de calmarlo todo 🥺, de hacerme sentir querido, cuidado y en paz. 🤍
+  Y tus detalles, por pequeños que parezcan, para mí tienen un significado enorme 💝,
+  porque en ellos siento tu amor ♥️, tu ternura 🥰 y la manera tan bonita en que me haces saber que también me llevas en tu corazón. 💖
+
+  Quiero que sepas que te amo con todo lo que soy. 🥰💘
+  Te amo de una manera profunda, sincera y verdadera 💞, de una manera que no necesita adornos
+  porque nace desde el alma. 🤍
+  Te admiro muchísimo, mi amor. 😍♥️
+  Admiro tu esencia 💖, tu forma de ser, tu corazón 💓, tu manera de sentir, tu lucha,
+  tu ternura 🥺 y todo lo que eres. 💕
+  Eres una persona increíble 😻, y a mí me llena de orgullo poder decir que
+  tengo el privilegio de amarte 💘 y de caminar junto a ti. 🤍
+  Eres de esas personas que dejan huella 💝, que iluminan,
+  que hacen más bonito el mundo de quienes tienen la suerte de conocerlas. 🥰
+  Y yo me siento bendecido por poder ser parte de tu vida. ♥️
+
+  Gracias por estar conmigo 🥺, por elegirme 💞, por regalarme tu tiempo, tu cariño, tu paciencia y tu amor. 💖
+  Gracias por cada momento compartido 😍, por cada sonrisa, por cada conversación,
+  por cada abrazo que me ha hecho sentir en casa 🤍, por cada vez que has estado ahí,
+  incluso en los días más complicados. 🥺♥️
+  Tenerte a mi lado es uno de los regalos más bonitos que la vida me ha dado 💝,
+  y de verdad no me cansaré de agradecerlo. 💕
+  Porque contigo aprendí que amar de verdad no solo se siente 🥰, también se cuida,
+  se valora 🤍 y se demuestra todos los días. 💘
+
+  Y aunque hoy celebramos 1 año y 11 meses 🥳♥️, yo no pienso en esto como un final,
+  sino como una parte más de todo lo hermoso que todavía nos falta por vivir. 💞
+  Sueño con seguir construyendo contigo un futuro lleno de amor 💖, de paz,
+  de confianza 🤍, de sueños compartidos 💘 y de momentos que sigan llenando nuestro corazón. 💓
+  Sueño con seguir estando a tu lado en cada etapa 🥺, en cada logro, en cada reto
+  y en cada abrazo que la vida nos permita compartir. 🥰
+  Sueño con un nosotros que siga creciendo con los años 💕, con la misma ilusión,
+  con la misma ternura 💗 y con un amor que nunca deje de sentirse vivo. ♥️
+  Quiero seguir creando recuerdos contigo 😍, seguir riéndome contigo 😘, seguir cuidándote, seguir amándote
+  y seguir siendo alguien en quien siempre puedas encontrar amor 💝, apoyo 🤍 y sinceridad. 💖
+
+  Mi niña hermosa 🥰💕, gracias por existir, gracias por amarme y por permitirme amarte. 💘
+  Gracias por hacer mi vida más bonita, más dulce y más llena de sentido. 😍
+  Eres una parte muy importante de mí 🤍, una parte que no quiero perder nunca. 🥺♥️
+  Te amo muchísimo 💞, con el alma, con el corazón 💓 y con toda la sinceridad que tengo dentro. 💖
+  Y en este aniversario quiero que te quede muy claro que eres, has sido
+  y siempre serás una de las personas más importantes de mi vida. 💝🤍
+
+  Feliz 1 año y 11 meses, mi amor. 🥳🥰♥️
+  Ojalá la vida nos regale muchísimos aniversarios más hasta hacernos viejitos 👵🏻👴🏻💕,
+  porque yo no me imagino este camino sin ti. 🥺💘
+  Siempre vas a ser mi persona favorita 😍, mi lugar bonito 🤍, mi calma 💞, mi alegría
+  y mi amor más sincero. ♥️💖
+  Te amo hoy, mañana y siempre. 🥰💘
+
+  Atte: Sam "El eterno enamorado" 😍♥️💝
+    `.trim();
+
+    const phrases = message
+      .split(/\n+/)
+      .map(s => s.trim())
+      .filter(Boolean);
+
+    const track = document.getElementById('track');
+    const progressBar = document.getElementById('progressBar');
+    const progressText = document.getElementById('progressText');
+    const scene = document.getElementById('scene');
+
+    // Decorative floating symbols
+    const symbols = [
+      { char: '♥', cls: 'heart' },
+      { char: '♡', cls: 'heart' },
+      { char: '♪', cls: 'note' },
+      { char: '♫', cls: 'note' },
+      { char: '✦', cls: 'star' },
+      { char: '✧', cls: 'star' },
+      { char: '✺', cls: 'star' },
+      { char: '☾', cls: 'planet' },
+      { char: '☉', cls: 'planet' },
+      { char: '⚝', cls: 'star' }
+    ];
+
+    function addFloatingSymbol() {
+      const pick = symbols[Math.floor(Math.random() * symbols.length)];
+      const el = document.createElement('div');
+      el.className = `symbol ${pick.cls}`;
+      el.textContent = pick.char;
+      const x = Math.random() * 100;
+      const y = 100 + Math.random() * 18;
+      const size = 12 + Math.random() * 22;
+      const duration = 9 + Math.random() * 8;
+      const delay = Math.random() * 2;
+      const dx = (Math.random() * 160 - 80).toFixed(0) + 'px';
+      const dy = -(140 + Math.random() * 260).toFixed(0) + 'px';
+      el.style.setProperty('--left', x + '%');
+      el.style.setProperty('--top', y + '%');
+      el.style.setProperty('--size', size + 'px');
+      el.style.setProperty('--duration', duration + 's');
+      el.style.setProperty('--delay', delay + 's');
+      el.style.setProperty('--dx', dx);
+      el.style.setProperty('--dy', dy);
+      el.style.opacity = (0.45 + Math.random() * 0.45).toFixed(2);
+      scene.appendChild(el);
+      setTimeout(() => el.remove(), (duration + delay + 1) * 1000);
+    }
+
+    // Start floating decorations
+    for (let i = 0; i < 28; i++) {
+      setTimeout(addFloatingSymbol, i * 220);
+    }
+    setInterval(addFloatingSymbol, 750);
+
+    let index = 0;
+    const revealTime = 10000; // time each phrase stays visible (ms)
+    const interval = 10000;    // time between new phrases (ms)
+
+    function renderPhrase(text, i) {
+      const line = document.createElement('div');
+      line.className = 'line';
+      // Keep line breaks visually elegant
+      line.innerHTML = text
+        .replace(/\b(amor mío|te amo|mi amor|mi niña hermosa|nosotros|contigo)\b/gi, '<strong>$1</strong>');
+      line.style.animationDelay = '0s';
+
+      track.appendChild(line);
+
+      // Keep only a few lines visible for the clean upward flow
+      const lines = track.querySelectorAll('.line');
+      while (lines.length > 5) {
+        lines[0].remove();
+      }
+
+      const pct = Math.round(((i + 1) / phrases.length) * 100);
+      progressBar.style.width = pct + '%';
+      progressText.textContent = pct + '%';
+
+      setTimeout(() => {
+        if (line && line.parentNode) line.remove();
+      }, revealTime);
+    }
+
+    function loopMessage() {
+      if (index >= phrases.length) {
+        index = 0;
+        track.innerHTML = '';
+      }
+      renderPhrase(phrases[index], index);
+      index++;
+      setTimeout(loopMessage, interval);
+    }
+
+    // Gentle entrance
+    window.addEventListener('load', () => {
+      setTimeout(loopMessage, 1000);
+    });
+
+    // Optional subtle motion following the mouse/finger
+    let pointerX = 50, pointerY = 50;
+    window.addEventListener('pointermove', (e) => {
+      const x = (e.clientX / window.innerWidth) * 100;
+      const y = (e.clientY / window.innerHeight) * 100;
+      pointerX = x;
+      pointerY = y;
+      scene.style.backgroundPosition = `${50 + (x - 50) * 0.03}% ${50 + (y - 50) * 0.03}%`;
+    });
+
+
+
+    const startButton=document.getElementById("startButton");
+const welcome=document.getElementById("welcomeScreen");
+const music=document.getElementById("bgMusic");
+startButton.addEventListener("click",()=>{
+    music.play();
+    welcome.classList.add("fadeOut");
+});
+
+
+const progress = document.getElementById("progress");
+
+progress.addEventListener("click",(e)=>{
+
+    const rect = progress.getBoundingClientRect();
+
+    const porcentaje = (e.clientX - rect.left) / rect.width;
+
+    // Cambiar canción
+    music.currentTime = porcentaje * music.duration;
+
+    // Cambiar frase
+    index = Math.floor(porcentaje * phrases.length);
+
+    track.innerHTML = "";
+
+    renderPhrase(phrases[index], index);
+
+});
+
+music.addEventListener("timeupdate",()=>{
+
+    const porcentaje = (music.currentTime / music.duration) * 100;
+
+    progressBar.style.width = porcentaje + "%";
+
+    progressText.innerHTML = Math.floor(porcentaje) + "%";
+
+});
+
+  </script></body>
+</html>
